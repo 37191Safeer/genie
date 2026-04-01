@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GenieAI — Your AI Genie That Brings Ideas to Life</title>
+  <meta name="description" content="GenieAI is an intelligent AI assistant platform. Ask anything and get instant solutions — content, code, designs, ideas, and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <!-- Custom Cursor -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- Animated Background -->
+  <div class="bg-gradient-animated"></div>
+  <div class="bg-grid"></div>
+  <div class="bg-particles" id="bgParticles"></div>
+  <div class="bg-aurora"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#" class="nav-logo" data-page="home">
+        <span class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <defs><linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32"><stop offset="0%" stop-color="#5B3EFF"/><stop offset="100%" stop-color="#00D9FF"/></linearGradient></defs>
+            <path d="M16 2L20 12L30 16L20 20L16 30L12 20L2 16L12 12Z" fill="url(#logoGrad)"/>
+            <circle cx="16" cy="16" r="4" fill="#fff" opacity="0.9"/>
+          </svg>
+        </span>
+        <span class="logo-text">Genie<span class="logo-highlight">AI</span></span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#" data-page="home" class="nav-link active">Home</a></li>
+        <li><a href="#" data-page="features" class="nav-link">Features</a></li>
+        <li><a href="#" data-page="how-it-works" class="nav-link">How It Works</a></li>
+        <li><a href="#" data-page="use-cases" class="nav-link">Use Cases</a></li>
+        <li><a href="#" data-page="pricing" class="nav-link">Pricing</a></li>
+        <li><a href="#" data-page="testimonials" class="nav-link">Reviews</a></li>
+      </ul>
+      <div class="nav-actions" id="navActionsLoggedOut">
+        <a href="#" class="btn btn-ghost" data-page="login">Log In</a>
+        <a href="#" class="btn btn-primary btn-sm" data-page="signup">
+          <span class="btn-glow"></span>
+          Sign Up
+        </a>
+      </div>
+      <div class="nav-actions" id="navActionsLoggedIn" style="display: none; align-items: center; gap: 20px;">
+        <span class="user-greeting" id="navUserGreeting" style="color: var(--text-gray); font-size: 0.9rem;"></span>
+        <button class="btn btn-outline btn-sm" id="navLogoutBtn">Log Out</button>
+      </div>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ================================================================ -->
+  <!-- PAGE: LOGIN (first page) -->
+  <!-- ================================================================ -->
+  <section class="page page-auth active" id="page-login">
+    <div class="container auth-container">
+      <div class="auth-left">
+        <div class="auth-welcome">
+          <div class="auth-orb">
+            <div class="orb-ring orb-ring-1"></div>
+            <div class="orb-ring orb-ring-2"></div>
+            <div class="orb-core"><div class="orb-core-inner"></div></div>
+          </div>
+          <h2 class="auth-hero-title">Welcome Back to <span class="gradient-text">GenieAI</span></h2>
+          <p class="auth-hero-sub">Your AI Genie is ready to bring your ideas to life.</p>
+          <div class="auth-features-list">
+            <div class="auth-feat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> 2M+ users worldwide</div>
+            <div class="auth-feat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> 50M+ tasks completed</div>
+            <div class="auth-feat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> 99% satisfaction rate</div>
+          </div>
+        </div>
+      </div>
+      <div class="auth-right">
+        <div class="auth-card glass-card">
+          <h2 class="auth-title">Log In</h2>
+          <p class="auth-subtitle">Enter your credentials to access your account</p>
+          <form class="auth-form" id="loginForm" onsubmit="return false;">
+            <div class="form-group">
+              <label for="loginEmail">Email Address</label>
+              <div class="input-wrap">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <input type="email" id="loginEmail" placeholder="you@example.com" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="loginPassword">Password</label>
+              <div class="input-wrap">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <input type="password" id="loginPassword" placeholder="••••••••" required />
+                <button type="button" class="toggle-password" aria-label="Toggle password">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="form-row">
+              <label class="checkbox-wrap">
+                <input type="checkbox" /> <span class="checkmark"></span> Remember me
+              </label>
+              <a href="#" class="form-link">Forgot password?</a>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block btn-lg">
+              <span class="btn-glow"></span>
+              <span class="btn-shimmer"></span>
+              Log In
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </form>
+          <div class="auth-divider"><span>or continue with</span></div>
+          <div class="social-login-row">
+            <button class="social-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg> Google</button>
+            <button class="social-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg> GitHub</button>
+          </div>
+          <p class="auth-switch">Don't have an account? <a href="#" data-page="signup">Sign Up Free</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!-- PAGE: SIGNUP -->
+  <!-- ================================================================ -->
+  <section class="page page-auth" id="page-signup">
+    <div class="container auth-container">
+      <div class="auth-left">
+        <div class="auth-welcome">
+          <div class="auth-orb">
+            <div class="orb-ring orb-ring-1"></div>
+            <div class="orb-ring orb-ring-2"></div>
+            <div class="orb-core"><div class="orb-core-inner"></div></div>
+          </div>
+          <h2 class="auth-hero-title">Join <span class="gradient-text">GenieAI</span> Today</h2>
+          <p class="auth-hero-sub">Start creating with AI in under 30 seconds. No credit card required.</p>
+          <div class="auth-features-list">
+            <div class="auth-feat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Free plan forever</div>
+            <div class="auth-feat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> 50 AI queries per day</div>
+            <div class="auth-feat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Access all core tools</div>
+          </div>
+        </div>
+      </div>
+      <div class="auth-right">
+        <div class="auth-card glass-card">
+          <h2 class="auth-title">Create Account</h2>
+          <p class="auth-subtitle">Start your AI journey — it's free</p>
+          <form class="auth-form" id="signupForm" onsubmit="return false;">
+            <div class="form-row-2col">
+              <div class="form-group">
+                <label for="signupFirst">First Name</label>
+                <div class="input-wrap">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  <input type="text" id="signupFirst" placeholder="John" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="signupLast">Last Name</label>
+                <div class="input-wrap">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  <input type="text" id="signupLast" placeholder="Doe" required />
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="signupEmail">Email Address</label>
+              <div class="input-wrap">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <input type="email" id="signupEmail" placeholder="you@example.com" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="signupPassword">Password</label>
+              <div class="input-wrap">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <input type="password" id="signupPassword" placeholder="Min 8 characters" required />
+                <button type="button" class="toggle-password" aria-label="Toggle password">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+              <div class="password-strength" id="passwordStrength">
+                <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+                <span class="strength-text" id="strengthText"></span>
+              </div>
+            </div>
+            <label class="checkbox-wrap">
+              <input type="checkbox" required /> <span class="checkmark"></span> I agree to the <a href="#" class="form-link">Terms</a> & <a href="#" class="form-link">Privacy Policy</a>
+            </label>
+            <button type="submit" class="btn btn-primary btn-block btn-lg">
+              <span class="btn-glow"></span>
+              <span class="btn-shimmer"></span>
+              Create Account
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </form>
+          <div class="auth-divider"><span>or continue with</span></div>
+          <div class="social-login-row">
+            <button class="social-btn"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg> Google</button>
+            <button class="social-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg> GitHub</button>
+          </div>
+          <p class="auth-switch">Already have an account? <a href="#" data-page="login">Log In</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!-- PAGE: HOME -->
+  <!-- ================================================================ -->
+  <section class="page" id="page-home">
+    <div class="container hero-container">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        <span>Powered by Advanced AI Technology</span>
+        <span class="badge-shine"></span>
+      </div>
+      <h1 class="hero-title">
+        Your AI Genie That<br />
+        <span class="gradient-text typewriter" id="heroTypewriter">Brings Ideas to Life</span>
+      </h1>
+      <p class="hero-subtitle">
+        Ask anything. Create everything. GenieAI turns your ideas into powerful results instantly.
+      </p>
+      <div class="hero-buttons">
+        <a href="#generator-section" class="btn btn-primary btn-lg btn-hero" id="heroStartFreeBtn">
+          <span class="btn-glow"></span>
+          <span class="btn-shimmer"></span>
+          Go to Generator
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#page-features" class="btn btn-outline btn-lg" id="exploreToolsBtn">
+          The Creative Path
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </a>
+      </div>
+      <div class="hero-orb-container">
+        <div class="hero-orb" id="heroOrb">
+          <div class="orb-ring orb-ring-1"></div>
+          <div class="orb-ring orb-ring-2"></div>
+          <div class="orb-ring orb-ring-3"></div>
+          <div class="orb-core"><div class="orb-core-inner"></div></div>
+          <div class="orb-flare"></div>
+          <div class="orb-particles">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number" data-target="2000000">0</span><span class="stat-suffix">+</span>
+          <span class="stat-label">Users Worldwide</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="50">0</span><span class="stat-suffix">M+</span>
+          <span class="stat-label">Tasks Completed</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="99">0</span><span class="stat-suffix">%</span>
+          <span class="stat-label">Satisfaction Rate</span>
+        </div>
+      </div>
+      <div class="hero-trusted">
+        <span class="trusted-label">Trusted by teams at</span>
+        <div class="trusted-logos">
+          <span class="trusted-logo">Google</span>
+          <span class="trusted-logo">Microsoft</span>
+          <span class="trusted-logo">Meta</span>
+          <span class="trusted-logo">Stripe</span>
+          <span class="trusted-logo">Shopify</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!-- PAGE: FEATURES -->
+  <!-- ================================================================ -->
+  <section class="page" id="page-features">
+    <div class="container page-inner">
+      <div class="section-header">
+        <span class="section-tag">Features</span>
+        <h2 class="section-title">One Platform, <span class="gradient-text">Infinite Possibilities</span></h2>
+        <p class="section-subtitle">From writing to coding to designing — GenieAI handles it all with cutting-edge artificial intelligence.</p>
+      </div>
+      <div class="features-grid" id="generator-section">
+
+        <!-- Card 1: AI Content Generator (Code) -->
+        <div class="feature-card">
+          <div class="feature-card-bg"></div>
+          <div class="feature-icon" style="--icon-color: #A78BFA;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>
+          </div>
+          <h3 class="feature-title">AI Code Assistant</h3>
+          <p class="feature-desc">Write, debug, and optimize code in 50+ languages with a Senior Developer by your side.</p>
+          <div class="ai-generator-form">
+            <div class="input-wrap generator-input-group">
+              <input type="text" class="ai-prompt-input" placeholder="e.g. 'Python API for user auth'" />
+            </div>
+            <button class="btn btn-primary btn-sm btn-block ai-generate-btn" data-mode="code">
+              <span class="btn-glow"></span>Ask Code Assistant
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/></svg>
+            </button>
+            <div class="ai-generator-output">Your code will appear here...</div>
+          </div>
+        </div>
+
+        <!-- Card 2: AI Design Creator -->
+        <div class="feature-card">
+          <div class="feature-card-bg"></div>
+          <div class="feature-icon" style="--icon-color: #F472B6;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          </div>
+          <h3 class="feature-title">AI Design Creator</h3>
+          <p class="feature-desc">Get UI/UX advice, CSS code, and color palettes from a world-class Creative Director.</p>
+          <div class="ai-generator-form">
+            <div class="input-wrap generator-input-group">
+              <input type="text" class="ai-prompt-input" placeholder="e.g. 'Dark mode dashboard layout'" />
+            </div>
+            <button class="btn btn-primary btn-sm btn-block ai-generate-btn" data-mode="design">
+              <span class="btn-glow"></span>Ask Design Director
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/></svg>
+            </button>
+            <div class="ai-generator-output">Design advice will appear here...</div>
+          </div>
+        </div>
+
+        <!-- Card 3: AI Study Helper -->
+        <div class="feature-card">
+          <div class="feature-card-bg"></div>
+          <div class="feature-icon" style="--icon-color: #34D399;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </div>
+          <h3 class="feature-title">AI Study Helper</h3>
+          <p class="feature-desc">Summarize complex topics and get 3 active recall quiz questions from an expert tutor.</p>
+          <div class="ai-generator-form">
+            <div class="input-wrap generator-input-group">
+              <input type="text" class="ai-prompt-input" placeholder="e.g. 'Explain quantum entanglement'" />
+            </div>
+            <button class="btn btn-primary btn-sm btn-block ai-generate-btn" data-mode="study">
+              <span class="btn-glow"></span>Ask Study Tutor
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/></svg>
+            </button>
+            <div class="ai-generator-output">Summary &amp; quiz will appear here...</div>
+          </div>
+        </div>
+
+        <!-- Card 4: AI Business Tools -->
+        <div class="feature-card feature-card-wide">
+          <div class="feature-card-bg"></div>
+          <div class="feature-icon" style="--icon-color: #FBBF24;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          </div>
+          <h3 class="feature-title">AI Business Consultant</h3>
+          <p class="feature-desc">Market research, financial models, pitch decks, and strategic plans from a Startup Consultant. Accelerate every aspect of your business.</p>
+          <div class="ai-generator-form">
+            <div class="input-wrap generator-input-group">
+              <input type="text" class="ai-prompt-input" placeholder="e.g. 'Business plan for an AI fitness app'" />
+            </div>
+            <button class="btn btn-primary btn-sm btn-block ai-generate-btn" data-mode="business">
+              <span class="btn-glow"></span>Ask Business Consultant
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/></svg>
+            </button>
+            <div class="ai-generator-output">Business plan will appear here...</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!-- PAGE: HOW IT WORKS -->
+  <!-- ================================================================ -->
+  <section class="page" id="page-how-it-works">
+    <div class="container page-inner">
+      <div class="section-header">
+        <span class="section-tag">How It Works</span>
+        <h2 class="section-title">Three Steps to <span class="gradient-text">Magic</span></h2>
+        <p class="section-subtitle">Getting started with GenieAI is as simple as making a wish.</p>
+      </div>
+      <div class="steps-timeline">
+        <div class="step-card">
+          <div class="step-number">01</div>
+          <div class="step-icon-wrap">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <div class="step-icon-pulse"></div>
+          </div>
+          <h3 class="step-title">Ask GenieAI</h3>
+          <p class="step-desc">Type your question, task, or creative brief. GenieAI understands natural language just like a human.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">02</div>
+          <div class="step-icon-wrap">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            <div class="step-icon-pulse"></div>
+          </div>
+          <h3 class="step-title">AI Processes Your Request</h3>
+          <p class="step-desc">Our advanced AI engine analyses your input and crafts the perfect response using multiple AI models.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">03</div>
+          <div class="step-icon-wrap">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <div class="step-icon-pulse"></div>
+          </div>
+          <h3 class="step-title">Get Instant Results</h3>
+          <p class="step-desc">Receive polished, ready-to-use output — content, code, designs, and more — in just seconds.</p>
+        </div>
+      </div>
+      <div class="page-cta-row">
+        <a href="#" class="btn btn-primary btn-lg" data-page="signup">
+          <span class="btn-glow"></span>
+          Try It Now — It's Free
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!-- PAGE: USE CASES -->
+  <!-- ================================================================ -->
+  <section class="page" id="page-use-cases">
+    <div class="container page-inner">
+      <div class="section-header">
+        <span class="section-tag">Use Cases</span>
+        <h2 class="section-title">Built for <span class="gradient-text">Everyone</span></h2>
+        <p class="section-subtitle">No matter your role or industry, GenieAI adapts to supercharge your workflow.</p>
+      </div>
+      <div class="use-cases-grid">
+        <div class="use-case-card">
+          <div class="uc-icon-wrap">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 4 3 6 3s6-1 6-3v-5"/></svg>
+          </div>
+          <h3>Students</h3>
+          <p>Summarize lectures, solve problems, generate study guides, and ace exams with AI.</p>
+          <div class="uc-hover-glow"></div>
+        </div>
+        <div class="use-case-card">
+          <div class="uc-icon-wrap">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <h3>Developers</h3>
+          <p>Write clean code faster, debug instantly, generate docs, and automate tasks.</p>
+          <div class="uc-hover-glow"></div>
+        </div>
+        <div class="use-case-card">
+          <div class="uc-icon-wrap">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+          </div>
+          <h3>Content Creators</h3>
+          <p>Generate viral scripts, blog posts, social media content, and creative visuals.</p>
+          <div class="uc-hover-glow"></div>
+        </div>
+        <div class="use-case-card">
+          <div class="uc-icon-wrap">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <h3>Entrepreneurs</h3>
+          <p>Build plans, analyse markets, create pitch decks, and automate operations.</p>
+          <div class="uc-hover-glow"></div>
+        </div>
+        <div class="use-case-card">
+          <div class="uc-icon-wrap">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          </div>
+          <h3>Businesses</h3>
+          <p>Scale operations, enhance support, streamline workflows, and boost productivity.</p>
+          <div class="uc-hover-glow"></div>
+        </div>
+      </div>
+
+      <!-- Why Choose Section Embedded -->
+      <div class="section-header" style="margin-top: 80px;">
+        <span class="section-tag">Why GenieAI</span>
+        <h2 class="section-title">The <span class="gradient-text">Unfair Advantage</span> You Need</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-item">
+          <div class="why-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <h4>Lightning Fast</h4>
+          <p>Results in under 3 seconds. Instant AI-powered output.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <h4>Incredibly Smart</h4>
+          <p>Accurate, contextual, and creative responses.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <h4>Enterprise Secure</h4>
+          <p>Bank-grade encryption. Your data stays yours.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+          </div>
+          <h4>Effortlessly Easy</h4>
+          <p>No learning curve. Just type what you need.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <h4>Powerful AI Tech</h4>
+          <p>Multi-model architecture for best results.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!-- PAGE: PRICING -->
+  <!-- ================================================================ -->
+  <section class="page" id="page-pricing">
+    <div class="container page-inner">
+      <div class="section-header">
+        <span class="section-tag">Pricing</span>
+        <h2 class="section-title">Simple, <span class="gradient-text">Transparent</span> Pricing</h2>
+        <p class="section-subtitle">Start free. Upgrade when you're ready. No hidden fees, ever.</p>
+      </div>
+      <div class="pricing-toggle">
+        <span class="toggle-label active" data-period="monthly">Monthly</span>
+        <button class="toggle-switch" id="pricingToggle" aria-label="Toggle pricing period">
+          <span class="toggle-knob"></span>
+        </button>
+        <span class="toggle-label" data-period="yearly">Yearly <span class="toggle-save">Save 20%</span></span>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="pricing-header">
+            <h3>Free</h3>
+            <div class="pricing-price">
+              <span class="price-currency">$</span>
+              <span class="price-amount" data-monthly="0" data-yearly="0">0</span>
+              <span class="price-period">/month</span>
+            </div>
+            <p class="pricing-desc">Perfect for exploring GenieAI.</p>
+          </div>
+          <ul class="pricing-features">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> 50 AI queries / day</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Content & code generation</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Basic design tools</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Community support</li>
+          </ul>
+          <a href="#" class="btn btn-outline btn-block" data-page="signup">Get Started Free</a>
+        </div>
+        <div class="pricing-card pricing-card-popular">
+          <div class="popular-badge">Most Popular</div>
+          <div class="pricing-card-shine"></div>
+          <div class="pricing-header">
+            <h3>Pro</h3>
+            <div class="pricing-price">
+              <span class="price-currency">$</span>
+              <span class="price-amount" data-monthly="19" data-yearly="15">19</span>
+              <span class="price-period">/month</span>
+            </div>
+            <p class="pricing-desc">For professionals who need unlimited power.</p>
+          </div>
+          <ul class="pricing-features">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Unlimited AI queries</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> All AI tools & models</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Priority processing</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Advanced design studio</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> API access</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Priority support</li>
+          </ul>
+          <a href="#" class="btn btn-primary btn-block" data-page="signup"><span class="btn-glow"></span>Start Pro Trial</a>
+        </div>
+        <div class="pricing-card">
+          <div class="pricing-header">
+            <h3>Enterprise</h3>
+            <div class="pricing-price">
+              <span class="price-amount price-custom">Custom</span>
+            </div>
+            <p class="pricing-desc">For teams and organisations at scale.</p>
+          </div>
+          <ul class="pricing-features">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Everything in Pro</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Custom AI model training</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> SSO & SAML integration</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Dedicated account manager</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> SLA & uptime guarantee</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Custom integrations</li>
+          </ul>
+          <a href="#" class="btn btn-outline btn-block">Contact Sales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!-- PAGE: TESTIMONIALS -->
+  <!-- ================================================================ -->
+  <section class="page" id="page-testimonials">
+    <div class="container page-inner">
+      <div class="section-header">
+        <span class="section-tag">Testimonials</span>
+        <h2 class="section-title">Loved by <span class="gradient-text">Thousands</span></h2>
+        <p class="section-subtitle">Don't take our word for it — hear from the people who use GenieAI every day.</p>
+      </div>
+      <div class="testimonials-track">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"GenieAI replaced 5 different tools for me. I write my blog posts, create social media graphics, and even debug my code — all from one place. Absolutely revolutionary."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background: linear-gradient(135deg, #5B3EFF, #00D9FF);">SJ</div>
+            <div><strong>Sarah Johnson</strong><span>Content Creator</span></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"As a startup founder, I use GenieAI for everything — pitch decks, market research, product copy, and investor emails. It's like having 10 experts on speed dial."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background: linear-gradient(135deg, #F472B6, #A78BFA);">MR</div>
+            <div><strong>Marcus Rivera</strong><span>Entrepreneur & CEO</span></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"I used to spend hours debugging code. With GenieAI, I just paste my error and it gives me the fix instantly. My productivity has tripled."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background: linear-gradient(135deg, #34D399, #00D9FF);">AK</div>
+            <div><strong>Aisha Khan</strong><span>Full-Stack Developer</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="page-cta-card">
+        <div class="cta-glow"></div>
+        <h2 class="cta-title">Start Creating with <span class="gradient-text">GenieAI</span> Today</h2>
+        <p class="cta-subtitle">Join over 2 million people unlocking the full power of AI.</p>
+        <a href="#" class="btn btn-primary btn-lg" data-page="signup">
+          <span class="btn-glow"></span>
+          Get Started — It's Free
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <p class="cta-note">No credit card required · Free plan forever</p>
+      </div>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="#" class="nav-logo" data-page="home">
+              <span class="logo-icon">
+                <svg width="24" height="24" viewBox="0 0 32 32" fill="none"><path d="M16 2L20 12L30 16L20 20L16 30L12 20L2 16L12 12Z" fill="url(#logoGrad2)"/><circle cx="16" cy="16" r="4" fill="#fff" opacity="0.9"/><defs><linearGradient id="logoGrad2" x1="0" y1="0" x2="32" y2="32"><stop offset="0%" stop-color="#5B3EFF"/><stop offset="100%" stop-color="#00D9FF"/></linearGradient></defs></svg>
+              </span>
+              <span class="logo-text">Genie<span class="logo-highlight">AI</span></span>
+            </a>
+            <p class="footer-desc">Your AI Genie that brings ideas to life.</p>
+            <div class="footer-socials">
+              <a href="#" aria-label="Twitter"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+              <a href="#" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+              <a href="#" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Product</h4>
+            <ul>
+              <li><a href="#" data-page="features">Features</a></li>
+              <li><a href="#" data-page="pricing">Pricing</a></li>
+              <li><a href="#" data-page="how-it-works">How It Works</a></li>
+              <li><a href="#" data-page="use-cases">Use Cases</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Company</h4>
+            <ul>
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Blog</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Legal</h4>
+            <ul>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms of Service</a></li>
+              <li><a href="#">Cookie Policy</a></li>
+              <li><a href="#">GDPR</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 GenieAI. All rights reserved. Built with ✦ AI Magic.</p>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
